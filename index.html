@@ -34,6 +34,15 @@ button{transition:transform .18s,background .18s,border-color .18s}button:hover{
 .recipe-list>div{padding:10px;border-radius:10px;background:#ffffff09;display:flex;flex-direction:column;gap:4px}
 .recipe-list b{color:#f4c2dd}.recipe-list span{font-size:11px;color:#d4c5dc}
 @media(max-width:680px){.guide-grid{grid-template-columns:1fr}.ore-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.guide-row{grid-template-columns:90px 1fr}.recipe-list{grid-template-columns:1fr}}
+
+#enchantments,#phoneBuild{margin-top:18px}
+#enchantments h3,#phoneBuild h3{font:17px Georgia;color:#f5c5df;margin:16px 0 8px}
+#phoneBuild a,#enchantments a{color:#f5b8d7;text-decoration:underline;text-underline-offset:3px}
+#phoneBuild .guide-body{padding-top:17px}
+#phoneBuild .guide{min-width:0}
+#phoneBuild .guide-grid{margin:12px 0}
+#phoneBuild ol li,#phoneBuild ul li{margin:8px 0}
+@media(max-width:680px){#phoneBuild .guide-grid{grid-template-columns:1fr}}
 </style></head><body><header><div class="eyebrow">✦ your little world of discovery ✦</div><h1>Dream <span>Minecraft</span></h1><div class="subtitle">Места, куда хочется возвращаться · твои миры и координаты</div></header>
 <main><div class="toolbar"><div class="tabs" id="tabs"></div><input class="search" id="search" placeholder="⌕ Поиск по сидам и версиям"><button class="primary" id="add">＋ Новая вкладка</button></div><section class="card"><div class="head"><div><h2 id="title">Мир 1</h2><div class="hint">Сохраняй сиды и важные места своего мира</div></div><button id="remove">Удалить вкладку</button></div><div class="meta"><div><label for="version">Версия Minecraft</label><input id="version" placeholder="Например, Java 1.21.4 или Bedrock 1.21"></div><div><label for="seed">Сид мира</label><input id="seed" placeholder="Введи сид или название мира"></div></div><div class="section"><h3>✧ Координаты</h3><span>10 мест для каждого мира</span></div><div class="coords" id="coords"></div><div class="mapbox"><div class="section"><h3>⌖ Карта координат</h3><span>Схема X / Z, не карта рельефа</span></div><canvas id="map" aria-label="Схема координат мира"></canvas><div class="mapnote">✦ Точки появятся после ввода координат X и Z. Это схема, а не карта рельефа Minecraft.</div></div><div class="actions"><button class="primary" id="save">Сохранить мир</button><button id="copy">Копировать данные</button><button id="clear">Очистить поля</button><span class="status" id="status">Изменения сохраняются в этом браузере</span></div></section>
 <section class="card extra" id="guides">
@@ -66,18 +75,37 @@ button{transition:transform .18s,background .18s,border-color .18s}button:hover{
    <ol><li>Скрафти стол зачаровывания: 4 обсидиана, 2 алмаза и 1 книга.</li><li>Поставь вокруг до 15 книжных полок, оставив между ними и столом один блок воздуха.</li><li>Положи предмет и лазурит в стол. Для самых сильных вариантов нужно 30 уровней опыта.</li><li>Выбери зачарование. Если нужного нет — зачаруй недорогую вещь или книгу, чтобы обновить предложения.</li></ol>
    <p class="guide-note">Наковальня объединяет зачарованные книги с предметами и совмещает чары двух предметов. Некоторые чары несовместимы друг с другом.</p>
   </div></details>
-  <details class="guide"><summary>🧪 Как варить зелья</summary><div class="guide-body">
-   <ol><li>Скрафти варочную стойку: 1 огненный стержень и 3 булыжника.</li><li>Положи огненный порошок в слот топлива.</li><li>Наполни стеклянные бутылочки водой и поставь их в нижние слоты.</li><li>Добавь адский нарост — получишь неловкое зелье. Это основа для большинства зелий.</li><li>Добавь ингредиент нужного эффекта и дождись завершения варки.</li></ol>
+  <details class="guide"><summary>🧪 Полный справочник зелий: от основы до взрывных</summary><div class="guide-body">
+   <h3>1. Что подготовить</h3>
+   <ul><li><b>Варочная стойка:</b> 1 огненный стержень + 3 булыжника.</li><li><b>Топливо:</b> огненный порошок. Одной порции хватает на 20 операций варки.</li><li><b>Бутылочки:</b> скрафти из стекла и наполни водой из источника или котла.</li><li><b>Адский нарост:</b> основа для почти всех зелий; растёт в крепостях Незера на песке душ.</li></ul>
+   <h3>2. Как пользоваться стойкой</h3>
+   <ol><li>Поставь стойку и положи огненный порошок в слот топлива слева.</li><li>Поставь до трёх бутылочек с водой в нижние слоты.</li><li>Положи адский нарост в верхний слот. Получатся неловкие зелья.</li><li>Не вынимай бутылки: добавь ингредиент нужного эффекта сверху.</li><li>Дождись завершения процесса — одна операция занимает около 20 секунд.</li></ol>
+   <h3>3. Рецепты основных зелий</h3>
    <div class="recipe-list">
-    <div><b>Лечение</b><span>Неловкое зелье + сверкающий ломтик арбуза</span></div>
-    <div><b>Сила</b><span>Неловкое зелье + огненный порошок</span></div>
-    <div><b>Скорость</b><span>Неловкое зелье + сахар</span></div>
-    <div><b>Огнестойкость</b><span>Неловкое зелье + магмовый крем</span></div>
-    <div><b>Ночное зрение</b><span>Неловкое зелье + золотая морковь</span></div>
-    <div><b>Водное дыхание</b><span>Неловкое зелье + иглобрюх</span></div>
-    <div><b>Падение медленное</b><span>Неловкое зелье + мембрана фантома</span></div>
+    <div><b>Скорость</b><span>Неловкое + сахар. Быстрее ходишь и бегаешь.</span></div>
+    <div><b>Прыгучесть</b><span>Неловкое + кроличья лапка. Выше прыжок.</span></div>
+    <div><b>Сила</b><span>Неловкое + огненный порошок. Сильнее удары.</span></div>
+    <div><b>Лечение</b><span>Неловкое + сверкающий ломтик арбуза. Мгновенно восстанавливает здоровье.</span></div>
+    <div><b>Регенерация</b><span>Неловкое + слеза гаста. Постепенно восстанавливает здоровье.</span></div>
+    <div><b>Огнестойкость</b><span>Неловкое + магмовый крем. Защищает от огня и лавы.</span></div>
+    <div><b>Ночное зрение</b><span>Неловкое + золотая морковь. Видно в темноте и под водой.</span></div>
+    <div><b>Водное дыхание</b><span>Неловкое + иглобрюх. Можно дольше находиться под водой.</span></div>
+    <div><b>Медленное падение</b><span>Неловкое + мембрана фантома. Падение становится медленным.</span></div>
+    <div><b>Отравление</b><span>Неловкое + паучий глаз. Постепенно отнимает здоровье, но не убивает.</span></div>
+    <div><b>Черепашья мощь</b><span>Неловкое + панцирь черепахи. Сильное сопротивление урону, но замедляет.</span></div>
+    <div><b>Слабость</b><span>Бутылочка воды + маринованный паучий глаз. Ослабляет ближние атаки.</span></div>
    </div>
-   <p class="guide-note">Красная пыль продлевает действие многих зелий, светокаменная пыль усиливает эффект, порох превращает зелье в взрывное, а дыхание дракона — во туманное. Рецепты отдельных зелий и детали могут различаться между Java и Bedrock.</p>
+   <h3>4. Как изменить готовое зелье</h3>
+   <div class="recipe-list">
+    <div><b>Красная пыль</b><span>Увеличивает длительность многих эффектов. Например, скорость — с 3:00 до 8:00.</span></div>
+    <div><b>Светокаменная пыль</b><span>Усиливает некоторые эффекты до II уровня, но сокращает длительность. Не работает со всеми зельями.</span></div>
+    <div><b>Маринованный паучий глаз</b><span>Искажает некоторые зелья: скорость → замедление, лечение → урон, ночное зрение → невидимость.</span></div>
+    <div><b>Порох</b><span>Превращает зелье в взрывное: его можно бросить на землю или в моба.</span></div>
+    <div><b>Дыхание дракона</b><span>Добавь к взрывному зелью — получится оседающее облако.</span></div>
+   </div>
+   <h3>5. Полезные цепочки</h3>
+   <ul><li><b>Невидимость:</b> зелье ночного зрения + маринованный паучий глаз.</li><li><b>Замедление:</b> зелье скорости или прыгучести + маринованный паучий глаз.</li><li><b>Урон:</b> зелье лечения или отравления + маринованный паучий глаз.</li><li><b>Зелье слабости:</b> вода + маринованный паучий глаз — адский нарост не нужен.</li></ul>
+   <p class="guide-note">Важно: красная пыль и светокаменная пыль обычно взаимоисключающие модификаторы. Не каждое зелье можно продлить или усилить. Рецепты длительности и некоторые исключения отличаются между Java и Bedrock. В Bedrock есть дополнительные варианты превращения зелий в слабость. <a href="https://minecraft.wiki/w/Brewing" target="_blank" rel="noopener">Сверить рецепты и исключения</a>.</p>
   </div></details>
   <details class="guide"><summary>🛠️ Как сделать наковальню и починить вещи</summary><div class="guide-body">
    <ol><li>Для наковальни нужны 3 железных блока и 4 железных слитка.</li><li>Положи повреждённый предмет и материал для починки в два слота либо объедини два одинаковых предмета.</li><li>Наковальня также переносит чары с книги на предмет. Работа требует уровни опыта.</li></ol>
@@ -87,6 +115,77 @@ button{transition:transform .18s,background .18s,border-color .18s}button:hover{
   </div></details>
  </div>
  <p class="finder-help">Подсказки рассчитаны на стандартное выживание без модов. В разных изданиях и версиях отдельные механики могут отличаться.</p>
+</section>
+<section class="card extra" id="enchantments">
+ <div class="head"><div><h2 class="extra-title">✧ Словарь зачарований</h2><div class="extra-sub">Что означает каждая надпись на столе и книге</div></div><span class="pill-note">ENCHANTMENT GUIDE</span></div>
+ <div class="guide-grid">
+  <details class="guide" open><summary>⚔️ Меч и оружие</summary><div class="guide-body">
+   <div class="guide-row"><b>Острота</b><span>Увеличивает урон по большинству мобов.</span></div>
+   <div class="guide-row"><b>Небесная кара</b><span>Дополнительный урон нежити: зомби, скелетам, фантомам и др.</span></div>
+   <div class="guide-row"><b>Бич членистоногих</b><span>Дополнительный урон паукам, пещерным паукам, пчёлам, чешуйницам и эндермитам.</span></div>
+   <div class="guide-row"><b>Отбрасывание</b><span>Отталкивает противника дальше при ударе.</span></div>
+   <div class="guide-row"><b>Заговор огня</b><span>Поджигает цель; мясо животных сразу выпадает приготовленным.</span></div>
+   <div class="guide-row"><b>Добыча</b><span>Увеличивает количество некоторых предметов, выпадающих с мобов.</span></div>
+   <div class="guide-row"><b>Разящий клинок</b><span>Усиливает урон круговой атаки мечом; доступность зависит от издания.</span></div>
+   <div class="guide-row"><b>Прочность</b><span>Снижает шанс потратить прочность предмета.</span></div>
+   <div class="guide-row"><b>Починка</b><span>Использует собранный опыт для восстановления прочности.</span></div>
+  </div></details>
+  <details class="guide"><summary>⛏️ Кирка, топор, лопата и мотыга</summary><div class="guide-body">
+   <div class="guide-row"><b>Эффективность</b><span>Ускоряет добычу блоков подходящим инструментом.</span></div>
+   <div class="guide-row"><b>Удача</b><span>Увеличивает количество некоторых выпадений из блоков, например алмазов. Не работает вместе с Шёлковым касанием.</span></div>
+   <div class="guide-row"><b>Шёлковое касание</b><span>Позволяет получить сам блок, а не обычный дроп. Несовместимо с Удачей.</span></div>
+   <div class="guide-row"><b>Прочность</b><span>Инструмент медленнее теряет прочность.</span></div>
+   <div class="guide-row"><b>Починка</b><span>Опыт чинит инструмент, если он находится в руке или экипирован.</span></div>
+   <p class="guide-note">Для шахты обычно удобно иметь две кирки: Удача III для руд и Шёлковое касание для стекла, камня и ценных блоков.</p>
+  </div></details>
+  <details class="guide"><summary>🛡️ Броня и ботинки</summary><div class="guide-body">
+   <div class="guide-row"><b>Защита</b><span>Уменьшает большую часть получаемого урона.</span></div>
+   <div class="guide-row"><b>Огнеупорность</b><span>Снижает урон от огня и лавы.</span></div>
+   <div class="guide-row"><b>Взрывоустойчивость</b><span>Снижает урон и отбрасывание от взрывов.</span></div>
+   <div class="guide-row"><b>Защита от снарядов</b><span>Снижает урон от стрел и других снарядов.</span></div>
+   <div class="guide-row"><b>Подводное дыхание</b><span>Позволяет дольше дышать под водой.</span></div>
+   <div class="guide-row"><b>Подводник</b><span>Ускоряет добычу блоков под водой.</span></div>
+   <div class="guide-row"><b>Глубинный шаг</b><span>Ускоряет движение под водой.</span></div>
+   <div class="guide-row"><b>Ледоход</b><span>Вода под ногами превращается в скользкий лёд. Несовместим с Подводным шагом.</span></div>
+   <div class="guide-row"><b>Падение пера</b><span>Уменьшает урон от падения.</span></div>
+   <div class="guide-row"><b>Шипы</b><span>Наносят часть урона атакующим, но быстрее расходуют прочность брони.</span></div>
+   <div class="guide-row"><b>Проклятие несъёмности</b><span>Не даёт снять предмет брони обычным способом.</span></div>
+  </div></details>
+  <details class="guide"><summary>🏹 Лук, арбалет и трезубец</summary><div class="guide-body">
+   <div class="guide-row"><b>Сила</b><span>Увеличивает урон стрел из лука.</span></div>
+   <div class="guide-row"><b>Бесконечность</b><span>Обычные стрелы не тратятся, если в инвентаре есть хотя бы одна. Несовместима с Починкой.</span></div>
+   <div class="guide-row"><b>Воспламенение</b><span>Поджигает цель стрелой.</span></div>
+   <div class="guide-row"><b>Откидывание</b><span>Сильнее отбрасывает цель выстрелом.</span></div>
+   <div class="guide-row"><b>Быстрая перезарядка</b><span>Арбалет заряжается быстрее.</span></div>
+   <div class="guide-row"><b>Мультивыстрел</b><span>Арбалет выпускает три стрелы веером, расходуя одну.</span></div>
+   <div class="guide-row"><b>Пронзатель</b><span>Стрела арбалета проходит сквозь несколько целей.</span></div>
+   <div class="guide-row"><b>Верность</b><span>Брошенный трезубец возвращается к владельцу.</span></div>
+   <div class="guide-row"><b>Тягун</b><span>Бросок трезубца тянет игрока за собой в воде или под дождём.</span></div>
+   <div class="guide-row"><b>Громовержец</b><span>Во время грозы попадание вызывает молнию в цель.</span></div>
+   <div class="guide-row"><b>Пронзание</b><span>Трезубец наносит дополнительный урон водным мобам; детали отличаются по изданию.</span></div>
+  </div></details>
+  <details class="guide"><summary>⚠️ Проклятия и важные правила</summary><div class="guide-body">
+   <div class="guide-row"><b>Проклятие утраты</b><span>После смерти предмет исчезает, а не выпадает.</span></div>
+   <div class="guide-row"><b>Несовместимые чары</b><span>Острота, Небесная кара и Бич членистоногих не сочетаются. Удача и Шёлковое касание тоже.</span></div>
+   <div class="guide-row"><b>Уровень I–V</b><span>Чем выше римская цифра, тем сильнее эффект. У некоторых чар максимум I или III.</span></div>
+   <p class="guide-note">Набор и названия чар могут немного различаться в Java и Bedrock. Справочник: <a href="https://mcbedrock.app/enchants/" target="_blank" rel="noopener">таблица зачарований Bedrock</a>.</p>
+  </div></details>
+ </div>
+</section>
+<section class="card extra" id="phoneBuild">
+ <div class="head"><div><h2 class="extra-title">♡ Лёгкая сборка для Redmi 13C</h2><div class="extra-sub">Минимум нагрузки, больше стабильности, без тяжёлых новых мобов и текстур</div></div><span class="pill-note">ANDROID / BEDROCK</span></div>
+ <p class="guide-note">У Redmi 13C процессор Helio G85 и графика Mali-G52 MC2; конфигурации бывают с 4, 6 или 8 ГБ ОЗУ. Поэтому сборка рассчитана на лёгкие ресурспаки и небольшую дальность прорисовки, а не на тяжёлые реалистичные моды. <a href="https://www.mi.com/global/product/redmi-13c/specs/" target="_blank" rel="noopener">Характеристики телефона Xiaomi</a>.</p>
+ <div class="guide-grid">
+  <div class="guide"><div class="guide-body"><b>① Основной пак — FPS Booster Plus</b><p>Начни с режима <b>Balanced</b>: он уменьшает лишние частицы и нагрузку, но сохраняет важные игровые эффекты.</p><p><a href="https://mcpedl.com/fps-booster-plus/" target="_blank" rel="noopener">Скачать FPS Booster Plus (.mcpack)</a></p><p class="guide-note">Для очень слабой работы попробуй Ultra Static, но анимации воды, лавы и огня могут стать статичными. Не включай сразу несколько FPS-паков.</p></div></div>
+  <div class="guide"><div class="guide-body"><b>② Альтернатива — Light FPS</b><p>Если первый пак не подойдёт, попробуй Light FPS в режиме Light или Balanced. Это альтернатива, а не дополнение к FPS Booster Plus.</p><p><a href="https://mcpedl.com/light-fps/" target="_blank" rel="noopener">Скачать Light FPS (.mcpack)</a></p></div></div>
+  <div class="guide"><div class="guide-body"><b>③ Дополнительная оптимизация</b><p>Bedrock Performance Optimizer предлагает настройки логики и расхода ресурсов. Он меняет поведение удаления далёких мобов, поэтому сначала тестируй на копии мира.</p><p><a href="https://mcpedl.com/bedrock-performance-optimizer/" target="_blank" rel="noopener">Скачать Bedrock Performance Optimizer</a></p></div></div>
+  <div class="guide"><div class="guide-body"><b>④ Мягкий шейдер — Newb X Legacy</b><p>Лёгкий vanilla-style шейдер с мягкой картинкой без экстремально ярких эффектов. Но на Bedrock Android шейдеры официально не поддерживаются и для работы могут потребовать MB Loader или специальную сборку Minecraft. На Redmi 13C это необязательный эксперимент: сначала проверь FPS без него.</p><p><a href="https://newb-shader.devendrn.com/download/" target="_blank" rel="noopener">Страница загрузки Newb X Legacy</a> · <a href="https://newb-shader.devendrn.com/" target="_blank" rel="noopener">Инструкция и требования</a></p></div></div>
+ </div>
+ <h3>Настройки для плавной игры</h3>
+ <ul><li>Дальность прорисовки: начни с 6–8 чанков; если есть просадки — 4–6.</li><li>Красивое небо, красивые листья, сглаживание и лишние эффекты — выключить, если они доступны в настройках.</li><li>Не запускай одновременно два FPS-ресурспака и не накладывай много тяжёлых текстур.</li><li>Закрой фоновые приложения, оставь свободное место в памяти и дай телефону остыть.</li><li>Перед установкой любого пакета сделай копию мира. Сначала включи один пак и проверь игру 10–15 минут.</li></ul>
+ <h3>Как установить .mcpack на Android</h3>
+ <ol><li>Открой ссылку и скачай файл с кнопки Download на странице автора.</li><li>Найди файл в папке «Загрузки» и нажми на него.</li><li>Выбери Minecraft, дождись сообщения об успешном импорте.</li><li>В Minecraft открой Настройки → Глобальные ресурсы → Мои наборы → Активировать.</li><li>Если пак требует настройки, нажми на значок шестерёнки рядом с ним. Для поведения мобов активируй также набор поведения в настройках конкретного мира.</li></ol>
+ <p class="guide-note">Совет: начни только с FPS Booster Plus в Balanced. Шейдер пока не устанавливай. Если всё стабильно — экспериментируй по одному паку. Аддоны Bedrock — это не Java-моды; не скачивай APK Minecraft с неизвестных сайтов. Официальная инструкция: <a href="https://help.minecraft.net/hc/en-us/articles/24120525083533" target="_blank" rel="noopener">как включать Add-Ons</a> · <a href="https://mcpedl.com/android-install-guide/" target="_blank" rel="noopener">импорт на Android</a>.</p>
 </section>
 <section class="card extra" id="seedFinder">
  <div class="head"><div><h2 class="extra-title">⌖ Поиск структур по сиду</h2><div class="extra-sub">Найди деревни, крепости, древние города, особняки и другие структуры на карте своего мира.</div></div><span class="pill-note">SEED MAP</span></div>
