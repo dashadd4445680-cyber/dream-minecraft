@@ -43,6 +43,32 @@ button{transition:transform .18s,background .18s,border-color .18s}button:hover{
 #phoneBuild .guide-grid{margin:12px 0}
 #phoneBuild ol li,#phoneBuild ul li{margin:8px 0}
 @media(max-width:680px){#phoneBuild .guide-grid{grid-template-columns:1fr}}
+
+/* Forest-earth palette */
+:root{--ink:#f4f0df;--muted:#c0b99f;--pink:#b7c58a;--lilac:#a5ad78;--line:#c3b58a35}
+body{background:radial-gradient(ellipse at 12% 0%,#536b4380,transparent 38%),radial-gradient(ellipse at 92% 18%,#79614370,transparent 36%),linear-gradient(145deg,#111a14,#20291d 52%,#2c241a);color:#f4f0df}
+h1 span{color:#c2c995}
+button.active,button.primary{background:linear-gradient(120deg,#b6c58a,#c6a878);color:#20251a}
+input:focus,select:focus{border-color:#b7c58a}
+label{color:#c5cc98}
+.card{background:linear-gradient(145deg,#303b2beF,#29271ff2);border-color:#c3b58a38;box-shadow:0 20px 60px #080d0877}
+.pill-note{background:#9da97720;border-color:#c5c99540;color:#e3dfbf}
+.guide{background:linear-gradient(145deg,#b2bc8b12,#8c70450c);border-color:#c6bb8a35}
+.guide summary{color:#f1efd9}.guide summary:after{color:#c5cc98}
+.guide-row b,.recipe-list b{color:#d1d9a1}
+.guide-note,.finder-help{color:#c5bea7}
+.ore-grid strong{color:#d0d39a}
+.build-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:18px}
+.build-card{overflow:hidden;border:1px solid #c5b98b3b;border-radius:17px;background:#1d271fe8;box-shadow:0 12px 30px #080d0840}
+.build-card img{width:100%;height:175px;object-fit:cover;display:block}
+.build-content{padding:16px}
+.build-tag{font:11px Arial;letter-spacing:.07em;color:#d0d5a0;text-transform:uppercase}
+.build-content h3,.build-extra h3{font:21px Georgia;margin:8px 0;color:#f0ead4}
+.build-content p{font:12px/1.6 Arial;color:#c5bea7;margin:8px 0}
+.build-content ol,.build-extra ul{padding-left:20px;font:12px/1.65 Arial;color:#e2dcc7}
+.build-content li,.build-extra li{margin:5px 0}
+.build-extra{margin-top:20px;padding:17px;border-radius:15px;background:#a3ad7912;border:1px solid #c5b98b30}
+@media(max-width:680px){.build-grid{grid-template-columns:1fr}.build-card img{height:190px}}
 </style></head><body><header><div class="eyebrow">✦ your little world of discovery ✦</div><h1>Dream <span>Minecraft</span></h1><div class="subtitle">Места, куда хочется возвращаться · твои миры и координаты</div></header>
 <main><div class="toolbar"><div class="tabs" id="tabs"></div><input class="search" id="search" placeholder="⌕ Поиск по сидам и версиям"><button class="primary" id="add">＋ Новая вкладка</button></div><section class="card"><div class="head"><div><h2 id="title">Мир 1</h2><div class="hint">Сохраняй сиды и важные места своего мира</div></div><button id="remove">Удалить вкладку</button></div><div class="meta"><div><label for="version">Версия Minecraft</label><input id="version" placeholder="Например, Java 1.21.4 или Bedrock 1.21"></div><div><label for="seed">Сид мира</label><input id="seed" placeholder="Введи сид или название мира"></div></div><div class="section"><h3>✧ Координаты</h3><span>10 мест для каждого мира</span></div><div class="coords" id="coords"></div><div class="mapbox"><div class="section"><h3>⌖ Карта координат</h3><span>Схема X / Z, не карта рельефа</span></div><canvas id="map" aria-label="Схема координат мира"></canvas><div class="mapnote">✦ Точки появятся после ввода координат X и Z. Это схема, а не карта рельефа Minecraft.</div></div><div class="actions"><button class="primary" id="save">Сохранить мир</button><button id="copy">Копировать данные</button><button id="clear">Очистить поля</button><span class="status" id="status">Изменения сохраняются в этом браузере</span></div></section>
 <section class="card extra" id="guides">
@@ -186,6 +212,19 @@ button{transition:transform .18s,background .18s,border-color .18s}button:hover{
  <h3>Как установить .mcpack на Android</h3>
  <ol><li>Открой ссылку и скачай файл с кнопки Download на странице автора.</li><li>Найди файл в папке «Загрузки» и нажми на него.</li><li>Выбери Minecraft, дождись сообщения об успешном импорте.</li><li>В Minecraft открой Настройки → Глобальные ресурсы → Мои наборы → Активировать.</li><li>Если пак требует настройки, нажми на значок шестерёнки рядом с ним. Для поведения мобов активируй также набор поведения в настройках конкретного мира.</li></ol>
  <p class="guide-note">Совет: начни только с FPS Booster Plus в Balanced. Шейдер пока не устанавливай. Если всё стабильно — экспериментируй по одному паку. Аддоны Bedrock — это не Java-моды; не скачивай APK Minecraft с неизвестных сайтов. Официальная инструкция: <a href="https://help.minecraft.net/hc/en-us/articles/24120525083533" target="_blank" rel="noopener">как включать Add-Ons</a> · <a href="https://mcpedl.com/android-install-guide/" target="_blank" rel="noopener">импорт на Android</a>.</p>
+</section>
+<section class="card extra" id="buildGuides">
+ <div class="head"><div><h2 class="extra-title">⌂ Архитектура Minecraft</h2><div class="extra-sub">Идеи и пошаговые планы домов для разных биомов и местностей</div></div><span class="pill-note">BUILD YOUR WORLD</span></div>
+ <p class="guide-note">Каждый проект можно уменьшить или расширить. Сначала разметь фундамент, затем стены, крышу, окна и освещение. Для красивого результата сочетай 2–4 близких по цвету блока и добавляй глубину ступеньками, плитами и люками.</p>
+ <div class="build-grid">
+  <article class="build-card"><img loading="lazy" src="https://images.unsplash.com/photo-1449158743715-0a9009c2d7a3?w=900&q=80" alt="Домик в лесу"><div class="build-content"><span class="build-tag">🌲 Лес и равнина</span><h3>Уютный деревянный коттедж</h3><p>Материалы: еловые брёвна, дубовые доски, булыжник, стеклянные панели, фонари и листья.</p><ol><li>Сделай фундамент 9×7 из булыжника.</li><li>Поставь угловые брёвна высотой 4 блока.</li><li>Заполни стены досками, оставив окна 2×2.</li><li>Собери двускатную крышу из еловых ступенек с выступом в один блок.</li><li>Добавь крыльцо, дымоход и грядки.</li></ol></div></article>
+  <article class="build-card"><img loading="lazy" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900&q=80" alt="Дом в горах"><div class="build-content"><span class="build-tag">⛰️ Горы</span><h3>Дом, встроенный в скалу</h3><p>Материалы: каменные кирпичи, андезит, тёмный дуб, стекло и фонари.</p><ol><li>Выбери ровную площадку на склоне.</li><li>Вырежи зал 11×7 и высотой 5 блоков.</li><li>Обрамляй вход каменными кирпичами и тёмными брёвнами.</li><li>Сделай панорамное окно 5×3 с видом на долину.</li><li>Добавь балкон, лестницу и скрытый склад за стеной.</li></ol></div></article>
+  <article class="build-card"><img loading="lazy" src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=900&q=80" alt="Пустынный пейзаж"><div class="build-content"><span class="build-tag">🏜️ Пустыня</span><h3>Песочный дом с внутренним двориком</h3><p>Материалы: песчаник, гладкий песчаник, терракота, дубовые люки, кактусы и сухие кусты.</p><ol><li>Разметь квадрат 11×11 и оставь центр под дворик 5×5.</li><li>Возведи стены высотой 4 блока из песчаника.</li><li>Сделай вход аркой из ступенек и плит.</li><li>Внутри устрой небольшой бассейн или сад с кактусами.</li><li>Добавь плоскую крышу с парапетом и навесом.</li></ol></div></article>
+  <article class="build-card"><img loading="lazy" src="https://images.unsplash.com/photo-1517299321609-52687d1bc55a?w=900&q=80" alt="Снежный лес"><div class="build-content"><span class="build-tag">❄️ Тайга и снежный биом</span><h3>Тёплая зимняя хижина</h3><p>Материалы: еловые брёвна, еловые доски, каменные кирпичи, костёр, фонари и снег.</p><ol><li>Построй основание 7×9 из камня.</li><li>Поставь брёвна по углам и через 3 блока по стенам.</li><li>Заполни промежутки досками, добавь окна.</li><li>Сделай высокую крышу из ступенек, чтобы получился снежный силуэт.</li><li>Оформи трубу, поленницу и дорожку из грубого грунта.</li></ol></div></article>
+  <article class="build-card"><img loading="lazy" src="https://images.unsplash.com/photo-1511497584788-876760111969?w=900&q=80" alt="Бамбуковый лес"><div class="build-content"><span class="build-tag">🎋 Джунгли</span><h3>Домик на деревьях</h3><p>Материалы: тропическое дерево, бамбук, доски, лианы, люки, фонари и верёвки.</p><ol><li>Выбери толстое дерево или построй ствол-опору.</li><li>На высоте 7–9 блоков сделай платформу 7×7.</li><li>Поставь лёгкие стены с большими окнами.</li><li>Добавь лестницу или подвесной мост к соседнему дереву.</li><li>Укрась лианами, листьями и бамбуковыми ограждениями.</li></ol></div></article>
+  <article class="build-card"><img loading="lazy" src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=900&q=80" alt="Дом у озера"><div class="build-content"><span class="build-tag">🌊 Река и побережье</span><h3>Дом на сваях у воды</h3><p>Материалы: дубовые или мангровые брёвна, доски, бочки, фонари, стекло и лодка.</p><ol><li>Поставь сваи 2×2 на мелководье, высотой над водой 3 блока.</li><li>Соедини их платформой 9×7.</li><li>Построй компактный дом с верандой и широкими окнами.</li><li>Сделай лестницу к воде и причал для лодки.</li><li>Добавь бочки, сети из люков и подсветку под настилом.</li></ol></div></article>
+ </div>
+ <div class="build-extra"><h3>Маленькие приёмы, которые делают постройку красивее</h3><ul><li>Не делай стены полностью плоскими: выдвигай углы, добавляй балки и колонны.</li><li>Используй ступеньки и плиты для карнизов, подоконников и свесов крыши.</li><li>Смешивай фактуры: например, каменные кирпичи + булыжник + андезит.</li><li>Освещай вход, лестницы и дорожки, чтобы уменьшить появление враждебных мобов.</li><li>Сначала построй макет из дешёвых блоков, а потом замени его выбранными материалами.</li></ul></div>
 </section>
 <section class="card extra" id="seedFinder">
  <div class="head"><div><h2 class="extra-title">⌖ Поиск структур по сиду</h2><div class="extra-sub">Найди деревни, крепости, древние города, особняки и другие структуры на карте своего мира.</div></div><span class="pill-note">SEED MAP</span></div>
