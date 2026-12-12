@@ -18,19 +18,75 @@ button{transition:transform .18s,background .18s,border-color .18s}button:hover{
 .finder-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:end}.finder-grid label{margin-bottom:8px}.finder-help{font:12px/1.6 Arial;color:var(--muted);margin:14px 0 0}.finder-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
 .pill-note{display:inline-block;padding:6px 10px;border-radius:30px;background:#ffffff10;border:1px solid #ffffff20;font:11px Arial;color:#f4d8eb}
 @media(max-width:680px){.biomes{grid-template-columns:repeat(2,minmax(0,1fr))}.biome{min-height:135px}.finder-grid{grid-template-columns:1fr}}
+
+.guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.guide{border:1px solid #ffffff24;border-radius:16px;background:linear-gradient(145deg,#ffffff0c,#ffffff05);overflow:hidden}
+.guide summary{cursor:pointer;list-style:none;padding:17px 18px;font:15px Arial;color:#fff4ff;display:flex;align-items:center;gap:10px}
+.guide summary::-webkit-details-marker{display:none}.guide summary:after{content:"＋";margin-left:auto;color:#f5b8d7;font-size:20px}.guide[open] summary:after{content:"−"}
+.guide-body{padding:0 18px 18px;font:13px/1.65 Arial;color:#e7ddec}
+.guide-body ol,.guide-body ul{padding-left:21px;margin:5px 0 12px}.guide-body li{margin:7px 0}
+.guide-row{display:grid;grid-template-columns:115px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid #ffffff15}.guide-row b{color:#f5c5df}
+.guide-note{font:11px/1.6 Arial;color:#cdbed7;margin:12px 0 0}
+.ore-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:13px 0}
+.ore-grid>div{padding:11px;border:1px solid #ffffff1c;background:#ffffff08;border-radius:12px;display:flex;flex-direction:column;gap:5px}
+.ore-grid b{font:12px Arial;color:#f2d9ed}.ore-grid strong{font:20px Georgia;color:#f4c2dd}.ore-grid small{font:10px/1.4 Arial;color:#cdbed7}
+.recipe-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.recipe-list>div{padding:10px;border-radius:10px;background:#ffffff09;display:flex;flex-direction:column;gap:4px}
+.recipe-list b{color:#f4c2dd}.recipe-list span{font-size:11px;color:#d4c5dc}
+@media(max-width:680px){.guide-grid{grid-template-columns:1fr}.ore-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.guide-row{grid-template-columns:90px 1fr}.recipe-list{grid-template-columns:1fr}}
 </style></head><body><header><div class="eyebrow">✦ your little world of discovery ✦</div><h1>Dream <span>Minecraft</span></h1><div class="subtitle">Места, куда хочется возвращаться · твои миры и координаты</div></header>
 <main><div class="toolbar"><div class="tabs" id="tabs"></div><input class="search" id="search" placeholder="⌕ Поиск по сидам и версиям"><button class="primary" id="add">＋ Новая вкладка</button></div><section class="card"><div class="head"><div><h2 id="title">Мир 1</h2><div class="hint">Сохраняй сиды и важные места своего мира</div></div><button id="remove">Удалить вкладку</button></div><div class="meta"><div><label for="version">Версия Minecraft</label><input id="version" placeholder="Например, Java 1.21.4 или Bedrock 1.21"></div><div><label for="seed">Сид мира</label><input id="seed" placeholder="Введи сид или название мира"></div></div><div class="section"><h3>✧ Координаты</h3><span>10 мест для каждого мира</span></div><div class="coords" id="coords"></div><div class="mapbox"><div class="section"><h3>⌖ Карта координат</h3><span>Схема X / Z, не карта рельефа</span></div><canvas id="map" aria-label="Схема координат мира"></canvas><div class="mapnote">✦ Точки появятся после ввода координат X и Z. Это схема, а не карта рельефа Minecraft.</div></div><div class="actions"><button class="primary" id="save">Сохранить мир</button><button id="copy">Копировать данные</button><button id="clear">Очистить поля</button><span class="status" id="status">Изменения сохраняются в этом браузере</span></div></section>
-<section class="card extra" id="biomeGallery">
- <div class="head"><div><h2 class="extra-title">✧ Атлас биомов</h2><div class="extra-sub">Маленькая галерея мест, которые можно встретить в Minecraft</div></div><span class="pill-note">PIXEL WORLDS</span></div>
- <div class="biomes">
-  <article class="biome"><img loading="lazy" src="https://minecraft.wiki/images/BiomeSprite_cherry_grove.png" alt="Вишнёвая роща"><strong>🌸 Вишнёвая роща</strong></article>
-  <article class="biome"><img loading="lazy" src="https://minecraft.wiki/images/BiomeSprite_lush_caves.png" alt="Пышные пещеры"><strong>🌿 Пышные пещеры</strong></article>
-  <article class="biome"><img loading="lazy" src="https://minecraft.wiki/images/BiomeSprite_mushroom_fields.png" alt="Грибные поля"><strong>🍄 Грибные поля</strong></article>
-  <article class="biome"><img loading="lazy" src="https://minecraft.wiki/images/BiomeSprite_ice_spikes.png" alt="Ледяные пики"><strong>❄️ Ледяные пики</strong></article>
-  <article class="biome"><img loading="lazy" src="https://minecraft.wiki/images/BiomeSprite_bamboo_jungle.png" alt="Бамбуковые джунгли"><strong>🎋 Бамбуковые джунгли</strong></article>
-  <article class="biome"><img loading="lazy" src="https://minecraft.wiki/images/BiomeSprite_pale_garden.png" alt="Бледный сад"><strong>🩶 Бледный сад</strong></article>
+<section class="card extra" id="guides">
+ <div class="head"><div><h2 class="extra-title">✧ Библиотека выживания</h2><div class="extra-sub">Короткие пошаговые гайды для твоего мира Minecraft</div></div><span class="pill-note">SURVIVAL GUIDE</span></div>
+ <div class="guide-grid">
+  <details class="guide" open><summary>🐾 Как приручать животных</summary><div class="guide-body">
+   <div class="guide-row"><b>Волк</b><span>Дай ему кости. Повторяй, пока не появятся сердечки и ошейник.</span></div>
+   <div class="guide-row"><b>Кошка</b><span>Подкрадись, держа сырую треску или лосося. Не двигайся резко и корми, пока кошка не доверится тебе.</span></div>
+   <div class="guide-row"><b>Попугай</b><span>Корми семенами пшеницы, тыквы, арбуза или свёклы. Печенье давать нельзя — оно отравляет попугая.</span></div>
+   <div class="guide-row"><b>Лошадь / осёл</b><span>Сядь верхом несколько раз, пока животное не перестанет сбрасывать. Для управления лошадью нужно седло.</span></div>
+   <div class="guide-row"><b>Лама</b><span>Оседлай несколько раз, пока не появятся сердечки. Поводок помогает вести её за собой.</span></div>
+   <p class="guide-note">Лиса, оцелот и некоторые другие существа не приручаются как волк или кошка: у них отдельная механика доверия.</p>
+  </div></details>
+  <details class="guide"><summary>⛏️ На какой высоте искать руды</summary><div class="guide-body">
+   <p class="guide-note">Ориентиры для обычной генерации мира в версиях 1.18 и новее. Координата Y — высота: чем ниже значение, тем глубже шахта.</p>
+   <div class="ore-grid">
+    <div><b>Алмазы</b><strong>Y −59</strong><small>Нужна железная кирка или лучше.</small></div>
+    <div><b>Редстоун</b><strong>Y −59</strong><small>Глубокие слои.</small></div>
+    <div><b>Золото</b><strong>Y −16</strong><small>В пустошах встречается чаще.</small></div>
+    <div><b>Железо</b><strong>Y 16</strong><small>Также много высоко в горах.</small></div>
+    <div><b>Лазурит</b><strong>Y 0</strong><small>Часто ищут около нулевой высоты.</small></div>
+    <div><b>Медь</b><strong>Y 48</strong><small>Особенно много в пещерах-сталактитах.</small></div>
+    <div><b>Уголь</b><strong>Y 96</strong><small>Чаще в высоких слоях и горах.</small></div>
+    <div><b>Изумруд</b><strong>Y 232</strong><small>Только в горных биомах.</small></div>
+    <div><b>Древние обломки</b><strong>Y 15–16</strong><small>Незер; добываются алмазной киркой.</small></div>
+   </div>
+   <p class="guide-note">Это наиболее выгодные ориентиры, а не гарантия руды на каждом блоке. Для алмазов и редстоуна удобно копать ветвистую шахту около Y −58/−59.</p>
+  </div></details>
+  <details class="guide"><summary>✨ Как зачаровывать вещи</summary><div class="guide-body">
+   <ol><li>Скрафти стол зачаровывания: 4 обсидиана, 2 алмаза и 1 книга.</li><li>Поставь вокруг до 15 книжных полок, оставив между ними и столом один блок воздуха.</li><li>Положи предмет и лазурит в стол. Для самых сильных вариантов нужно 30 уровней опыта.</li><li>Выбери зачарование. Если нужного нет — зачаруй недорогую вещь или книгу, чтобы обновить предложения.</li></ol>
+   <p class="guide-note">Наковальня объединяет зачарованные книги с предметами и совмещает чары двух предметов. Некоторые чары несовместимы друг с другом.</p>
+  </div></details>
+  <details class="guide"><summary>🧪 Как варить зелья</summary><div class="guide-body">
+   <ol><li>Скрафти варочную стойку: 1 огненный стержень и 3 булыжника.</li><li>Положи огненный порошок в слот топлива.</li><li>Наполни стеклянные бутылочки водой и поставь их в нижние слоты.</li><li>Добавь адский нарост — получишь неловкое зелье. Это основа для большинства зелий.</li><li>Добавь ингредиент нужного эффекта и дождись завершения варки.</li></ol>
+   <div class="recipe-list">
+    <div><b>Лечение</b><span>Неловкое зелье + сверкающий ломтик арбуза</span></div>
+    <div><b>Сила</b><span>Неловкое зелье + огненный порошок</span></div>
+    <div><b>Скорость</b><span>Неловкое зелье + сахар</span></div>
+    <div><b>Огнестойкость</b><span>Неловкое зелье + магмовый крем</span></div>
+    <div><b>Ночное зрение</b><span>Неловкое зелье + золотая морковь</span></div>
+    <div><b>Водное дыхание</b><span>Неловкое зелье + иглобрюх</span></div>
+    <div><b>Падение медленное</b><span>Неловкое зелье + мембрана фантома</span></div>
+   </div>
+   <p class="guide-note">Красная пыль продлевает действие многих зелий, светокаменная пыль усиливает эффект, порох превращает зелье в взрывное, а дыхание дракона — во туманное. Рецепты отдельных зелий и детали могут различаться между Java и Bedrock.</p>
+  </div></details>
+  <details class="guide"><summary>🛠️ Как сделать наковальню и починить вещи</summary><div class="guide-body">
+   <ol><li>Для наковальни нужны 3 железных блока и 4 железных слитка.</li><li>Положи повреждённый предмет и материал для починки в два слота либо объедини два одинаковых предмета.</li><li>Наковальня также переносит чары с книги на предмет. Работа требует уровни опыта.</li></ol>
+  </div></details>
+  <details class="guide"><summary>🧭 Как подготовиться к походу в Незер</summary><div class="guide-body">
+   <ul><li>Возьми хотя бы одну золотую часть брони, чтобы пиглины не нападали без причины.</li><li>Надень прочную броню, возьми щит, еду, блоки и огнестойкость.</li><li>Запиши координаты портала в обычном мире и в Незере.</li><li>Не копай прямо вниз или вверх: за блоками может быть лава.</li></ul>
+  </div></details>
  </div>
- <p class="finder-help">Иллюстрации биомов взяты из Minecraft Wiki. Если какая-то картинка не загрузится, обнови страницу или открой галерею позже.</p>
+ <p class="finder-help">Подсказки рассчитаны на стандартное выживание без модов. В разных изданиях и версиях отдельные механики могут отличаться.</p>
 </section>
 <section class="card extra" id="seedFinder">
  <div class="head"><div><h2 class="extra-title">⌖ Поиск структур по сиду</h2><div class="extra-sub">Найди деревни, крепости, древние города, особняки и другие структуры на карте своего мира.</div></div><span class="pill-note">SEED MAP</span></div>
