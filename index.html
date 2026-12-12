@@ -69,6 +69,12 @@ label{color:#c5cc98}
 .build-content li,.build-extra li{margin:5px 0}
 .build-extra{margin-top:20px;padding:17px;border-radius:15px;background:#a3ad7912;border:1px solid #c5b98b30}
 @media(max-width:680px){.build-grid{grid-template-columns:1fr}.build-card img{height:190px}}
+
+/* Brown button palette */
+button{background:#59402b;border:1px solid #8a6947;color:#f4f0df}
+button:hover{background:#705137;border-color:#b08a5d;box-shadow:0 8px 22px #080d0840}
+button.active,button.primary{background:linear-gradient(120deg,#8b603c,#65452f);color:#fff3df;border:1px solid #ad8054;font-weight:bold}
+button.active:hover,button.primary:hover{background:linear-gradient(120deg,#a17148,#795336);border-color:#c49a6a}
 </style></head><body><header><div class="eyebrow">✦ your little world of discovery ✦</div><h1>Dream <span>Minecraft</span></h1><div class="subtitle">Места, куда хочется возвращаться · твои миры и координаты</div></header>
 <main><div class="toolbar"><div class="tabs" id="tabs"></div><input class="search" id="search" placeholder="⌕ Поиск по сидам и версиям"><button class="primary" id="add">＋ Новая вкладка</button></div><section class="card"><div class="head"><div><h2 id="title">Мир 1</h2><div class="hint">Сохраняй сиды и важные места своего мира</div></div><button id="remove">Удалить вкладку</button></div><div class="meta"><div><label for="version">Версия Minecraft</label><input id="version" placeholder="Например, Java 1.21.4 или Bedrock 1.21"></div><div><label for="seed">Сид мира</label><input id="seed" placeholder="Введи сид или название мира"></div></div><div class="section"><h3>✧ Координаты</h3><span>10 мест для каждого мира</span></div><div class="coords" id="coords"></div><div class="mapbox"><div class="section"><h3>⌖ Карта координат</h3><span>Схема X / Z, не карта рельефа</span></div><canvas id="map" aria-label="Схема координат мира"></canvas><div class="mapnote">✦ Точки появятся после ввода координат X и Z. Это схема, а не карта рельефа Minecraft.</div></div><div class="actions"><button class="primary" id="save">Сохранить мир</button><button id="copy">Копировать данные</button><button id="clear">Очистить поля</button><span class="status" id="status">Изменения сохраняются в этом браузере</span></div></section>
 <section class="card extra" id="guides">
